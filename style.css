@@ -214,3 +214,118 @@ body {
         grid-template-columns: 1fr; /* Тоже в одну колонку */
     }
 }
+
+/* --- СТИЛИ ДЛЯ СТРАНИЦЫ КУРСОВ --- */
+.catalog-header { margin-top: 40px; margin-bottom: 25px; }
+.catalog-header h1 { font-size: 36px; color: #1a202c; margin-bottom: 8px; }
+.catalog-header .subtitle { color: var(--text-gray); font-size: 16px; }
+
+/* Панель фильтров */
+.filters-panel {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+.search-box {
+    flex-grow: 1;
+    position: relative;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+}
+.search-icon { color: #a0aec0; margin-right: 10px; }
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    padding: 14px 0;
+    font-size: 15px;
+    font-family: inherit;
+}
+.filter-select {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0 20px;
+    font-size: 15px;
+    color: var(--text-dark);
+    outline: none;
+    cursor: pointer;
+    appearance: none; /* Убирает стандартную стрелку браузера */
+    min-width: 160px;
+}
+.active-filter { background: #f0f0ff; color: var(--purple-main); border-color: #dcd8ff; }
+
+/* Карточки курсов */
+.course-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    border: 1px solid var(--line);
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+    display: flex;
+    flex-direction: column;
+}
+.course-icon {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: bold; font-size: 20px;
+    margin-bottom: 20px;
+}
+.course-icon.purple { background: #7c3aed; }
+.course-icon.cyan { background: #06b6d4; }
+.course-icon.green { background: #10b981; }
+.course-icon.yellow { background: #f59e0b; }
+
+.course-card h3 { font-size: 20px; margin-bottom: 8px; color: #1a202c; }
+.course-desc { color: var(--text-gray); font-size: 14px; margin-bottom: 20px; flex-grow: 1; }
+
+.course-tags { display: flex; gap: 15px; align-items: center; margin-bottom: 20px; }
+.tag { background: #f0f0ff; color: var(--purple-main); padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+.time { color: var(--text-gray); font-size: 13px; display: flex; align-items: center; gap: 5px; }
+
+.course-footer { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+}
+.status { font-size: 13px; color: var(--text-gray); font-weight: 500; }
+.green-text { color: #10b981; }
+.start-link { color: var(--purple-main); text-decoration: none; font-weight: 600; font-size: 14px; }
+
+/* Пагинация */
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    margin-bottom: 60px;
+}
+.page-nav { color: var(--purple-main); text-decoration: none; font-weight: 600; font-size: 15px; }
+.page-numbers { display: flex; gap: 10px; }
+.page-num {
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+}
+.page-num.active { background: var(--purple-main); color: white; border-color: var(--purple-main); }
+
+/* Адаптивность для страницы курсов (внутри медиа-запроса) */
+@media (max-width: 900px) {
+    .filters-panel { flex-direction: column; }
+    .search-box { width: 100%; }
+    .filter-select { width: 100%; padding: 14px; }
+    .catalog-header h1 { font-size: 28px; }
+    .pagination { flex-direction: column; gap: 20px; }
+}

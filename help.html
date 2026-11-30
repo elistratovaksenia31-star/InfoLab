@@ -3,25 +3,220 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ответы на частые вопросы и способы связи со службой поддержки ИнфоЛаб.">
-    <meta name="keywords" content="помощь, поддержка, вопросы, обучение, ИнфоЛаб">
-    <meta name="author" content="ИнфоЛаб">
-    <meta name="theme-color" content="#5145e5">
     <title>Помощь — ИнфоЛаб</title>
-    <link rel="icon" type="image/svg+xml" href="Images/favicon.svg">
     <link rel="stylesheet" href="style.css">
+    <!-- Стили для страницы Помощи -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        /* Поисковая строка */
+        .help-search-box {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            margin: 30px 0 40px;
+        }
+        .help-search-box span { font-size: 20px; color: #a0aec0; margin-right: 15px; }
+        .help-search-box input {
+            width: 100%;
+            border: none;
+            outline: none;
+            padding: 18px 0;
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--text-gray);
+        }
+
+        /* Сетка для контента */
+        .help-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        /* Заголовок колонки */
+        .help-layout h2 { font-size: 24px; margin-bottom: 20px; color: var(--text-dark); }
+
+        /* Элементы аккордеона (FAQ) */
+        .faq-item {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            margin-bottom: 15px;
+            padding: 20px 25px;
+            transition: 0.2s;
+        }
+        /* Убираем стандартную стрелку браузера */
+        .faq-item summary { list-style: none; cursor: pointer; }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        
+        /* Стиль заголовка вопроса */
+        .faq-item summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--text-dark);
+        }
+        /* Плюсик справа */
+        .faq-item summary::after {
+            content: '+';
+            font-size: 24px;
+            color: var(--purple-main);
+            font-weight: 400;
+            line-height: 1;
+        }
+        /* Если аккордеон открыт, меняем плюс на минус (или просто крутим) */
+        .faq-item[open] summary::after {
+            content: '−';
+        }
+        /* Текст внутри аккордеона */
+        .faq-item p {
+            margin-top: 15px;
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* Правая колонка (Сайдбар) */
+        .help-sidebar-card {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        .help-sidebar-card h3 { font-size: 20px; margin-bottom: 10px; }
+        .help-sidebar-card p { color: var(--text-gray); font-size: 14px; margin-bottom: 20px; line-height: 1.5; }
+        
+        .btn-purple-full {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: var(--purple-main);
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-purple-full:hover { background: var(--purple-dark); }
+        
+        .btn-light-full {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: #f0f0ff;
+            color: var(--purple-main);
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        .btn-light-full:hover { background: #e0e0ff; }
+
+        /* Карточка "Полезный совет" */
+        .tip-card { background: #f8fafc; }
+        .tip-card h3 { font-size: 16px; margin-bottom: 8px; }
+        .tip-card p { margin-bottom: 0; font-size: 13px; }
+
+        /* Адаптивность */
+        @media (max-width: 900px) {
+            .help-layout { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
     <!-- Шапка сайта -->
-    <header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><span class="brand-mark">И</span>ИнфоЛаб</a><button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false" onclick="document.querySelector('.main-nav').classList.toggle('open');this.setAttribute('aria-expanded',document.querySelector('.main-nav').classList.contains('open'))">☰</button><nav class="main-nav" aria-label="Основная навигация"><a href="index.html" class="">Главная</a><a href="courses.html" class="">Курсы</a><a href="progress.html" class="">Мой прогресс</a><a href="profile.html" class="">Мой профиль</a><a href="help.html" class="active">Помощь</a></nav><a class="header-action" href="profile.html">Мой кабинет</a></div></header>
-    <!-- Основное содержимое страницы -->
-    <main class="container"><h1 class="page-title">Помощь</h1><p class="lead">Ответы на популярные вопросы и поддержка пользователей.</p><div class="help-layout"><section><h2>Популярные вопросы</h2>
-<details class="faq-item"><summary>Как начать обучение?</summary><p>Открой каталог курсов, выбери интересующее направление и перейди к материалам курса.</p></details>
-<details class="faq-item"><summary>Как отслеживать свой прогресс?</summary><p>На странице «Мой прогресс» отображаются завершённые уроки, процент выполнения и время обучения.</p></details>
-<details class="faq-item"><summary>Можно ли проходить курсы с телефона?</summary><p>Да. Интерфейс сайта адаптируется под смартфоны, планшеты и компьютеры.</p></details>
-<details class="faq-item"><summary>Что делать, если я забыл пароль?</summary><p>Воспользуйся формой входа и ссылкой восстановления доступа либо обратись в поддержку.</p></details>
-<details class="faq-item"><summary>Как изменить личные данные?</summary><p>Перейди в раздел «Мой профиль», внеси изменения и сохрани их.</p></details></section><aside><article class="card"><h2>Нужна помощь?</h2><p>Напиши нам — мы постараемся ответить на твой вопрос.</p><div class="notice">Поддержка: support@infolab.example</div></article><article class="card" style="margin-top:16px"><h3>Полезные разделы</h3><ul class="list"><li><a href="courses.html">Каталог курсов</a></li><li><a href="progress.html">Мой прогресс</a></li><li><a href="profile.html">Настройки профиля</a></li></ul></article></aside></div></main>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark">И</span>
+                <span class="brand-text">ИнфоЛаб</span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Главная</a>
+                <a href="courses.html">Курсы</a>
+                <a href="tests.html">Тесты</a>
+                <a href="progress.html">Мой прогресс</a>
+                <a href="help.html" class="active">Помощь</a>
+            </nav>
+            <a class="header-action" href="profile.html">Мой профиль</a>
+        </div>
+    </header>
+
+    <!-- Основное содержимое -->
+    <main class="container">
+        <div style="margin-top: 40px;">
+            <h1 style="font-size: 36px; margin-bottom: 8px;">Помощь</h1>
+            <p style="color: var(--text-gray); font-size: 16px;">Ответы на вопросы и подсказки, чтобы учиться было проще.</p>
+        </div>
+
+        <!-- Поиск -->
+        <div class="help-search-box">
+            <span>🔍</span>
+            <input type="text" placeholder="Найти ответ: курсы, тесты, профиль...">
+        </div>
+
+        <div class="help-layout">
+            <!-- Левая колонка: FAQ -->
+            <section>
+                <h2>Популярные вопросы</h2>
+                
+                <details class="faq-item" open>
+                    <summary>Как начать курс?</summary>
+                    <p>Открой каталог, выбери тему и нажми «Начать обучение». Уроки можно проходить в удобном темпе.</p>
+                </details>
+                
+                <details class="faq-item">
+                    <summary>Где посмотреть мой прогресс?</summary>
+                    <p>Перейди в раздел «Мой прогресс»: там отображаются завершённые курсы, текущие занятия и общий процент обучения.</p>
+                </details>
+                
+                <details class="faq-item">
+                    <summary>Что делать, если тест не пройден?</summary>
+                    <p>Вернись к материалу урока, повтори тему и попробуй пройти тест ещё раз.</p>
+                </details>
+                
+                <details class="faq-item">
+                    <summary>Как работает сохранение результатов?</summary>
+                    <p>Результаты уроков и тестов отображаются в личном прогрессе после завершения задания.</p>
+                </details>
+                
+                <details class="faq-item">
+                    <summary>Можно ли проходить курс с телефона?</summary>
+                    <p>Да, интерфейс рассчитан на удобную работу с компьютера, планшета и смартфона.</p>
+                </details>
+            </section>
+
+            <!-- Правая колонка: Поддержка -->
+            <aside>
+                <div class="help-sidebar-card">
+                    <h3>Нужна помощь?</h3>
+                    <p>Не нашёл ответ на свой вопрос?<br>Напиши нам — поможем разобраться.</p>
+                    <a href="#" class="btn-purple-full">Написать в поддержку</a>
+                    <a href="#" class="btn-light-full">Посмотреть инструкции</a>
+                </div>
+                
+                <div class="help-sidebar-card tip-card">
+                    <h3>Полезный совет</h3>
+                    <p>Если возникла ошибка, обнови страницу и проверь подключение к интернету.</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
     <!-- Подвал сайта -->
-    <footer class="site-footer"><p>© 2026 ИнфоЛаб — образовательная платформа. Учитесь в удобном темпе.</p></footer>
+    <footer class="site-footer">
+        <p>© 2026 ИнфоЛаб — образовательная платформа. Учитесь в удобном темпе.</p>
+    </footer>
 </body>
 </html>

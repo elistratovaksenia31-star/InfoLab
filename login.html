@@ -3,20 +3,270 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Вход в личный кабинет образовательной платформы ИнфоЛаб.">
-    <meta name="keywords" content="вход, авторизация, личный кабинет, ИнфоЛаб">
-    <meta name="author" content="ИнфоЛаб">
-    <meta name="theme-color" content="#5145e5">
     <title>Вход — ИнфоЛаб</title>
-    <link rel="icon" type="image/svg+xml" href="Images/favicon.svg">
     <link rel="stylesheet" href="style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        /* Базовые настройки для страницы входа */
+        body { 
+            display: flex; 
+            min-height: 100vh; 
+            margin: 0; 
+            background: #f8fafc; 
+            font-family: 'Inter', sans-serif; 
+        }
+        
+        /* Левая часть (Промо-блок) */
+        .auth-left {
+            flex: 1.2;
+            background: #f0f2ff;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .auth-left .brand { 
+            margin-bottom: 70px; 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 12px; 
+            text-decoration: none; 
+            color: inherit; 
+        }
+        .auth-left .brand-mark { 
+            background: #4f39f6; 
+            color: white; 
+            width: 44px; 
+            height: 44px; 
+            border-radius: 12px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 22px; 
+            font-weight: bold; 
+        }
+        .auth-left .brand-text { 
+            font-size: 26px; 
+            font-weight: 700; 
+            color: #0f172a;
+        }
+        
+        .auth-left h1 { 
+            font-size: 38px; 
+            line-height: 1.3; 
+            margin-bottom: 20px; 
+            color: #0f172a; 
+            font-weight: 700;
+        }
+        .auth-left h1 span { 
+            color: #4f39f6; 
+            display: block; 
+        }
+        .auth-left > p { 
+            color: #64748b; 
+            font-size: 16px; 
+            margin-bottom: 50px; 
+            max-width: 400px; 
+        }
+        
+        /* Карточка слева */
+        .promo-card { 
+            background: white; 
+            padding: 35px; 
+            border-radius: 20px; 
+            max-width: 440px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03); 
+        }
+        .promo-card h3 { 
+            margin-bottom: 15px; 
+            font-size: 20px; 
+            color: #0f172a;
+        }
+        .promo-card p {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+        
+        /* Разноцветные полоски */
+        .decorative-bars { 
+            display: flex; 
+            gap: 10px; 
+        }
+        .bar { height: 8px; border-radius: 10px; }
+        .bar-1 { width: 60px; background: #4f39f6; }
+        .bar-2 { width: 30px; background: #a7f3d0; }
+        .bar-3 { width: 50px; background: #fbbf24; }
+
+        /* Правая часть (Форма) */
+        .auth-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+        .form-container {
+            background: white;
+            padding: 50px 60px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+        .form-container h2 { 
+            font-size: 28px; 
+            margin-bottom: 10px; 
+            color: #0f172a; 
+        }
+        .form-container .subtitle {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 35px;
+        }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { 
+            display: block; 
+            font-size: 14px; 
+            font-weight: 600; 
+            margin-bottom: 8px; 
+            color: #0f172a; 
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+        .form-group input:focus { outline: none; border-color: #4f39f6; }
+        
+        /* Блок с чекбоксом и ссылкой */
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #475569;
+            cursor: pointer;
+        }
+        .checkbox-label input { accent-color: #4f39f6; width: 16px; height: 16px; }
+        .form-actions a { 
+            color: #4f39f6; 
+            text-decoration: none; 
+            font-weight: 600; 
+        }
+        
+        .btn-submit {
+            width: 100%;
+            background: #4f39f6;
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 25px;
+            transition: 0.2s;
+        }
+        .btn-submit:hover { background: #3b28d9; }
+        
+        .form-footer { 
+            text-align: center; 
+            font-size: 15px; 
+            color: #64748b; 
+            margin-bottom: 40px;
+        }
+        .form-footer a { 
+            color: #4f39f6; 
+            text-decoration: none; 
+            font-weight: 600; 
+        }
+        
+        .terms-text {
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 992px) {
+            body { flex-direction: column; }
+            .auth-left { padding: 40px 20px; flex: none; }
+            .auth-left h1 { font-size: 28px; }
+            .promo-card { display: none; }
+            .auth-right { padding: 20px; }
+            .form-container { padding: 30px 20px; border: none; box-shadow: none; background: transparent; }
+        }
+    </style>
 </head>
 <body>
-    <!-- Шапка сайта -->
-    <header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><span class="brand-mark">И</span>ИнфоЛаб</a><a class="header-action" href="index.html">На главную</a></div></header>
-    <!-- Основное содержимое страницы -->
-    <main class="auth-layout"><section class="auth-promo"><a class="brand" href="index.html"><span class="brand-mark">И</span>ИнфоЛаб</a><h1>Знания открывают новые возможности</h1><p>Продолжай обучение и развивай навыки вместе с ИнфоЛаб.</p><article class="card"><h3>Твой путь к знаниям начинается здесь</h3><p>Курсы, практика и отслеживание результатов в одном месте.</p></article></section><section class="auth-form"><h2>С возвращением!</h2><p class="muted">Войди в свой аккаунт</p><form action="profile.html" method="get"><div class="field"><label for="login-email">Электронная почта</label><input id="login-email" name="email" type="email" placeholder="name@example.com" required></div><div class="field"><label for="login-password">Пароль</label><input id="login-password" name="password" type="password" placeholder="Введите пароль" required></div><p style="text-align:right"><a href="help.html">Забыли пароль?</a></p><button class="btn" type="submit">Войти</button></form><p class="muted" style="text-align:center;margin-top:18px">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p></section></main>
-    <!-- Подвал сайта -->
-    <footer class="site-footer"><p>© 2026 ИнфоЛаб — образовательная платформа. Учитесь в удобном темпе.</p></footer>
+    <!-- Левая колонка -->
+    <div class="auth-left">
+        <a class="brand" href="index.html">
+            <span class="brand-mark">И</span>
+            <span class="brand-text">ИнфоЛаб</span>
+        </a>
+        
+        <h1>Знания открывают <span>новые возможности</span></h1>
+        <p>Продолжай учиться в своём темпе.</p>
+        
+        <div class="promo-card">
+            <h3>Твой путь начинается здесь</h3>
+            <p>Курсы, практика и достижения — в одном удобном пространстве.</p>
+            <div class="decorative-bars">
+                <div class="bar bar-1"></div>
+                <div class="bar bar-2"></div>
+                <div class="bar bar-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Правая колонка -->
+    <div class="auth-right">
+        <div class="form-container">
+            <h2>С возвращением!</h2>
+            <p class="subtitle">Войди, чтобы продолжить обучение.</p>
+            
+            <form action="profile.html" method="get">
+                <div class="form-group">
+                    <label>Электронная почта</label>
+                    <input type="email" name="email" placeholder="name@mail.ru" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" name="password" placeholder="Введи пароль" required>
+                </div>
+                
+                <div class="form-actions">
+                    <label class="checkbox-label">
+                        <input type="checkbox"> Запомнить меня
+                    </label>
+                    <a href="help.html">Забыли пароль?</a>
+                </div>
+                
+                <button type="submit" class="btn-submit">Войти</button>
+            </form>
+            
+            <p class="form-footer">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+            
+            <p class="terms-text">Продолжая, вы принимаете условия использования<br>и политику конфиденциальности.</p>
+        </div>
+    </div>
 </body>
 </html>
