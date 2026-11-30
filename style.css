@@ -38,16 +38,27 @@ body {
     align-items: center;
     justify-content: space-between;
 }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand-mark {
-    background: var(--purple-main);
-    color: white;
-    width: 32px; height: 32px;
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: bold;
+.brand { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    text-decoration: none; 
 }
-.brand-text { font-size: 22px; font-weight: 700; color: var(--text-dark); }
+.brand-mark {
+    background: var(--purple-main); /* Фиолетовый фон (берется из :root) */
+    color: white;
+    width: 40px; 
+    height: 40px;
+    border-radius: 12px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+}
+.brand-text { 
+    font-size: 22px; 
+    font-weight: 700; 
+    color: var(--purple-main); /* Фиолетовый текст */
+}
 .main-nav { display: flex; gap: 30px; }
 .main-nav a { text-decoration: none; color: var(--text-gray); font-weight: 500; font-size: 15px; }
 .main-nav a.active { color: var(--purple-main); font-weight: 600; }
