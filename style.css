@@ -188,12 +188,7 @@ body {
 
 @media (max-width: 900px) {
     /* Шапка */
-    .header-inner {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-        padding: 15px 20px;
-    }
+    
     .main-nav {
         order: 3; /* Меню переносится вниз */
         width: 100%;
@@ -624,5 +619,60 @@ img, svg {
     body, html {
         overflow-x: hidden;
         width: 100%;
+    }
+}
+
+/* =========================================
+   МОБИЛЬНАЯ ВЕРСИЯ (Только для телефонов)
+   ========================================= */
+
+/* По умолчанию (на ПК) бургер скрыт */
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* Стили срабатывают только если экран меньше 900px */
+@media (max-width: 900px) {
+    /* 1. Выстраиваем логотип и бургер в одну линию */
+    .header-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        flex-wrap: wrap; 
+    }
+    
+    /* 2. Показываем бургер-кнопку */
+    .menu-toggle {
+        display: block;
+        order: 2; /* Ставим её справа */
+    }
+
+    /* 3. Скрываем обычное меню по умолчанию */
+    .main-nav {
+        display: none; /* Скрыто! */
+        order: 4;      /* Встает ниже логотипа и бургера */
+        width: 100%;
+        flex-direction: column;
+        text-align: center;
+        margin-top: 15px;
+        background: #fff;
+        border-top: 1px solid var(--line);
+        padding-top: 15px;
+        gap: 15px;
+    }
+
+    /* 4. Класс .open (добавляется по клику) показывает меню */
+    .main-nav.open {
+        display: flex;
+    }
+
+    /* 5. Скрываем кнопку профиля, чтобы не мешала (она есть в меню) */
+    .header-action {
+        display: none;
     }
 }
