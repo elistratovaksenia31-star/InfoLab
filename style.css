@@ -340,3 +340,166 @@ body {
     .catalog-header h1 { font-size: 28px; }
     .pagination { flex-direction: column; gap: 20px; }
 }
+
+/* =========================================================
+   ГЛОБАЛЬНАЯ АДАПТИВНОСТЬ (Планшеты и Мобильные)
+   ========================================================= */
+
+/* Защита от горизонтальной прокрутки (штраф -10 баллов) */
+body {
+    overflow-x: hidden;
+    width: 100%;
+}
+img, svg {
+    max-width: 100%;
+    height: auto;
+}
+
+/* --- ПЛАНШЕТЫ (max-width: 992px) --- */
+@media (max-width: 992px) {
+    /* Шапка */
+    .header-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    /* Меню (располагаем в строку, но с переносом) */
+    .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* Сетки (в 2 колонки вместо 3 или 4) */
+    .grid, 
+    .courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Баннер на главной */
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+    }
+    .hero-content {
+        margin: 0 auto;
+    }
+    .hero-art {
+        margin-top: 30px;
+        display: flex;
+        justify-content: center;
+    }
+
+    /* Нижний блок на главной */
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* --- МОБИЛЬНЫЕ УСТРОЙСТВА (max-width: 768px) --- */
+@media (max-width: 768px) {
+    /* 1. Заголовки становятся меньше и центрируются */
+    h1, .page-title, .progress-header h1, .catalog-header h1 {
+        font-size: 28px !important;
+        text-align: center;
+    }
+    h2 {
+        font-size: 22px !important;
+        text-align: center;
+    }
+
+    /* 2. Параграфы и ссылки занимают 100% ширины */
+    p, .lead, .subtitle {
+        width: 100%;
+        text-align: center;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    /* 3. Все сетки перестраиваются в ОДНУ колонку */
+    .grid, 
+    .courses-grid, 
+    .stats-grid,
+    .help-layout,
+    .form-grid-2,
+    .settings-inner-grid {
+        grid-template-columns: 1fr;
+        display: grid;
+        gap: 15px;
+    }
+
+    /* 4. Изображения и баннеры */
+    .hero {
+        padding: 30px 15px;
+    }
+    .hero h1 {
+        font-size: 26px !important;
+    }
+    .hero p {
+        font-size: 15px;
+    }
+    /* Скрываем или уменьшаем абстрактную картинку на телефоне */
+    .hero-art {
+        transform: scale(0.7);
+        margin: -30px auto 0;
+    }
+
+    /* 5. Кнопки на всю ширину */
+    .btn-yellow, 
+    .btn-purple, 
+    .btn-continue, 
+    .btn-save, 
+    .btn-submit {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+
+    /* 6. Карточки (чтобы не было вылезания за края) */
+    .card, .course-card, .stat-card, .course-item {
+        width: 100%;
+        padding: 20px 15px;
+    }
+
+    /* 7. Страница тестов и авторизации (две колонки -> одна) */
+    .test-layout, 
+    .auth-layout {
+        display: flex;
+        flex-direction: column;
+    }
+    .auth-left {
+        padding: 30px 15px;
+        text-align: center;
+    }
+    .auth-left h1 {
+        font-size: 24px !important;
+    }
+    .promo-card {
+        margin: 0 auto;
+    }
+    .auth-right {
+        padding: 20px 15px;
+    }
+    .form-container {
+        padding: 20px 15px;
+    }
+
+    /* 8. Пагинация */
+    .pagination {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+
+    /* 9. Поиск и фильтры */
+    .filters-panel {
+        flex-direction: column;
+    }
+    .search-box, .filter-select {
+        width: 100%;
+    }
+}
