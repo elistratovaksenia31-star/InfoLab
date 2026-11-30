@@ -3,28 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ИнфоЛаб — образовательная платформа: изучайте цифровые навыки, проходите курсы и отслеживайте прогресс.">
-    <meta name="keywords" content="ИнфоЛаб, обучение, цифровые навыки, онлайн-курсы, образование">
-    <meta name="author" content="ИнфоЛаб">
-    <meta name="theme-color" content="#5145e5">
     <title>Главная — ИнфоЛаб</title>
-    <link rel="icon" type="image/svg+xml" href="Images/favicon.svg">
+    <!-- Подключаем внешний CSS (там будут стили) -->
     <link rel="stylesheet" href="style.css">
+    <!-- Внутренние стили для шрифтов -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
 </head>
 <body>
     <!-- Шапка сайта -->
-    <header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><span class="brand-mark">И</span>ИнфоЛаб</a><button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false" onclick="document.querySelector('.main-nav').classList.toggle('open');this.setAttribute('aria-expanded',document.querySelector('.main-nav').classList.contains('open'))">☰</button><nav class="main-nav" aria-label="Основная навигация"><a href="index.html" class="active">Главная</a><a href="courses.html" class="">Курсы</a><a href="progress.html" class="">Мой прогресс</a><a href="profile.html" class="">Мой профиль</a><a href="help.html" class="">Помощь</a></nav><a class="header-action" href="profile.html">Мой кабинет</a></div></header>
-    <!-- Основное содержимое страницы -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark">И</span>
+                <span class="brand-text">ИнфоЛаб</span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html" class="active">Главная</a>
+                <a href="courses.html">Курсы</a>
+                <a href="tests.html">Тесты</a>
+                <a href="progress.html">Мой прогресс</a>
+                <a href="help.html">Помощь</a>
+            </nav>
+            <a class="header-action" href="profile.html">Мой профиль</a>
+        </div>
+    </header>
+
+    <!-- Основное содержимое -->
     <main class="container">
-    <section class="hero" aria-labelledby="hero-title"><div><h1 id="hero-title">Разберись в теме. Попробуй на практике.</h1><p>Осваивай цифровые навыки в удобном темпе и применяй знания в реальных задачах.</p><a class="btn" href="courses.html">Выбрать курс</a></div><div class="hero-art" aria-hidden="true"><span class="orb one"></span><span class="orb two"></span><span class="orb three"></span></div></section>
-    <section aria-labelledby="why-title"><div class="section-heading"><h2 id="why-title">С чего начать?</h2><a href="courses.html">Все курсы →</a></div><div class="grid">
-        <article class="card"><div class="icon-box">01</div><h3>Алгоритмы</h3><p>Познакомься с логикой программирования и научись решать задачи по шагам.</p><div class="course-meta"><span>6 уроков</span><span>Для начинающих</span></div></article>
-        <article class="card"><div class="icon-box cyan">02</div><h3>Программирование</h3><p>Изучи основы кода и создай свои первые небольшие проекты.</p><div class="course-meta"><span>8 уроков</span><span>Практика</span></div></article>
-        <article class="card"><div class="icon-box green">03</div><h3>Системное мышление</h3><p>Развивай навыки анализа, планирования и поиска решений.</p><div class="course-meta"><span>5 уроков</span><span>Средний уровень</span></div></article>
-    </div></section>
-    <section class="two-col"><article class="card"><h2>Твой путь к знаниям</h2><p>Выбирай направление, проходи уроки и проверяй себя с помощью практических заданий.</p><div class="actions"><a class="btn" href="progress.html">Посмотреть прогресс</a><a href="help.html">Нужна помощь?</a></div></article><aside class="card"><span class="pill">Совет дня</span><h3>Учись регулярно</h3><p>Даже 15–20 минут занятий каждый день помогают закреплять новые знания.</p></aside></section>
-</main>
-    <!-- Подвал сайта -->
-    <footer class="site-footer"><p>© 2026 ИнфоЛаб — образовательная платформа. Учитесь в удобном темпе.</p></footer>
+        <!-- Блок Hero (Фиолетовый баннер) -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Разберись в теме.<br>Попробуй на практике.</h1>
+                <p>Короткие уроки, интерактивные задания и тесты помогут учиться в своём темпе.</p>
+                <a class="btn-yellow" href="courses.html">Начать обучение →</a>
+            </div>
+            <div class="hero-art">
+                <div class="circle big"></div>
+                <div class="circle medium"></div>
+                <div class="circle small"></div>
+                <div class="pill-shape"></div>
+            </div>
+        </section>
+
+        <!-- Секция "С чего начнём?" -->
+        <section class="start-section">
+            <h2>С чего начнём?</h2>
+            <p class="subtitle">Выбери тему — и переходи от теории к практике.</p>
+            
+            <div class="grid">
+                <!-- Карточка 1 -->
+                <article class="card">
+                    <div class="icon-box purple">01</div>
+                    <h3>Алгоритмы</h3>
+                    <p>Научись строить решения по шагам</p>
+                    <div class="card-footer">
+                        <span class="lessons">12 уроков</span>
+                        <a href="#" class="open-link">Открыть →</a>
+                    </div>
+                </article>
+                <!-- Карточка 2 -->
+                <article class="card">
+                    <div class="icon-box cyan">02</div>
+                    <h3>Программирование</h3>
+                    <p>Первые программы и логика кода</p>
+                    <div class="card-footer">
+                        <span class="lessons">9 уроков</span>
+                        <a href="#" class="open-link">Открыть →</a>
+                    </div>
+                </article>
+                <!-- Карточка 3 -->
+                <article class="card">
+                    <div class="icon-box green">03</div>
+                    <h3>Системы счисления</h3>
+                    <p>Числа и перевод между системами</p>
+                    <div class="card-footer">
+                        <span class="lessons">7 уроков</span>
+                        <a href="#" class="open-link">Открыть →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Нижний блок (Прогресс и Помощь) -->
+        <section class="bottom-grid">
+            <article class="card progress-card">
+                <h3>Твой прогресс</h3>
+                <p>Продолжай — ты уже на пути к цели!</p>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 20%;"></div>
+                </div>
+                <span class="progress-text">20%</span>
+            </article>
+            
+            <aside class="card help-card">
+                <h3>Нужна помощь?</h3>
+                <p>Задай вопрос или сообщи об ошибке.</p>
+                <a href="help.html" class="btn-purple">Задать вопрос</a>
+            </aside>
+        </section>
+    </main>
 </body>
 </html>
