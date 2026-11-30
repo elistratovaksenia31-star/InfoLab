@@ -174,3 +174,43 @@ body {
     font-size: 14px;
     margin-top: 15px;
 }ng-top:24px}.grid,.stat-grid{grid-template-columns:1fr}.page-intro h1{font-size:32px}.nav{gap:11px}.nav a{font-size:13px}.hero p{font-size:16px}}
+
+@media (max-width: 900px) {
+    /* Шапка */
+    .header-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        padding: 15px 20px;
+    }
+    .main-nav {
+        order: 3; /* Меню переносится вниз */
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    /* Баннер (Hero) */
+    .hero {
+        flex-direction: column;
+        padding: 40px 20px;
+        text-align: center;
+    }
+    .hero-content h1 {
+        font-size: 32px;
+    }
+    .hero-art {
+        display: none; /* На телефоне картинку можно скрыть, чтобы не мешала */
+    }
+    
+    /* Сетки карточек */
+    .grid {
+        grid-template-columns: 1fr; /* Карточки встают в одну колонку */
+    }
+    
+    /* Нижний блок (Прогресс и Помощь) */
+    .bottom-grid {
+        grid-template-columns: 1fr; /* Тоже в одну колонку */
+    }
+}
