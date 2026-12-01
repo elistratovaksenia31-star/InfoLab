@@ -676,3 +676,18 @@ img, svg {
         display: none;
     }
 }
+/* Переопределение цветов Bootstrap под наш дизайн */
+.btn-primary {
+    background-color: var(--purple-main) !important;
+    border-color: var(--purple-main) !important;
+}
+.btn-primary:hover {
+    background-color: var(--purple-dark) !important;
+    border-color: var(--purple-dark) !important;
+}
+
+/* Фикс для шапки, чтобы она не была слишком высокой */
+.navbar {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+}
