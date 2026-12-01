@@ -124,11 +124,30 @@
             <aside class="card help-card">
                 <h3>Нужна помощь?</h3>
                 <p>Задай вопрос или сообщи об ошибке.</p>
-                <a href="help.html" class="btn-purple">Задать вопрос</a>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#helpModal">
+  Задать вопрос
+</button>
             </aside>
         </section>
     </main>
-
+    <!-- Модальное окно -->
+    <div class="modal fade" id="helpModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Нужна помощь?</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Напишите свой вопрос в поддержку, и мы ответим вам в ближайшее время!
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+            <button type="button" class="btn btn-primary">Отправить</button>
+          </div>
+        </div>
+      </div>
+    </div>
     <!-- ВСТАВЛЯЕМ BOOTSTRAP JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
